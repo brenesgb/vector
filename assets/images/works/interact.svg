@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="int-g" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#18120f"/>
+      <stop offset="100%" stop-color="#453228"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#int-g)"/>
+  <text x="32" y="48" font-family="ui-monospace, monospace" font-size="14" fill="#c8ff4d" letter-spacing="2">VECTOR:INTERACT</text>
+  <path d="M200 240 Q320 120 440 240" fill="none" stroke="#f2f0ec" stroke-width="1" opacity="0.35"/>
+</svg>
