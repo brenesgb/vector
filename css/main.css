@@ -980,19 +980,19 @@ main {
 }
 
 /* Performance / interactive detail — full-width hero + overlaid piece titles */
-.page-performance,
+.page-performance .work-entry--hero,
 .page-interactive .work-entry--hero {
   display: block;
   border-top: none;
   padding: clamp(2.5rem, 5vw, 3.5rem) 0;
 }
 
-.page-performance,
+.page-performance .work-entry--hero + .work-entry--hero,
 .page-interactive .work-entry--hero + .work-entry--hero {
   border-top: 1px solid var(--color-border);
 }
 
-.page-performance,
+.page-performance .work-entry__hero,
 .page-interactive .work-entry__hero {
   position: relative;
   width: 100vw;
@@ -1003,7 +1003,7 @@ main {
   overflow: hidden;
 }
 
-.page-performance,
+.page-performance .work-entry__media,
 .page-interactive .work-entry__media {
   position: absolute;
   inset: 0;
@@ -1013,9 +1013,9 @@ main {
   background: var(--color-bg-elevated);
 }
 
-.page-performance,
+.page-performance .work-entry__media img,
+.page-performance .work-entry__media video,
 .page-interactive .work-entry__media img,
-.page-performance,
 .page-interactive .work-entry__media video {
   display: block;
   width: 100%;
@@ -1023,7 +1023,7 @@ main {
   object-fit: cover;
 }
 
-.page-performance,
+.page-performance .work-entry__hero-shade,
 .page-interactive .work-entry__hero-shade {
   position: absolute;
   inset: 0;
@@ -1037,7 +1037,7 @@ main {
   );
 }
 
-.page-performance,
+.page-performance .work-entry__intro,
 .page-interactive .work-entry__intro {
   position: absolute;
   z-index: 2;
@@ -1048,7 +1048,7 @@ main {
   max-width: calc(var(--max-width) + var(--header-pad-x) * 2);
 }
 
-.page-performance,
+.page-performance .work-entry__name,
 .page-interactive .work-entry__name {
   grid-column: auto;
   grid-row: auto;
@@ -1060,7 +1060,7 @@ main {
   letter-spacing: -0.03em;
 }
 
-.page-performance,
+.page-performance .work-entry__tagline,
 .page-interactive .work-entry__tagline {
   grid-column: auto;
   grid-row: auto;
@@ -1069,7 +1069,7 @@ main {
   color: var(--color-accent);
 }
 
-.page-performance,
+.page-performance .work-entry__description,
 .page-interactive .work-entry__description {
   grid-column: auto;
   grid-row: auto;
@@ -1077,7 +1077,7 @@ main {
   max-width: 42rem;
 }
 
-.page-performance,
+.page-performance .work-entry__presentations,
 .page-interactive .work-entry__presentations {
   grid-column: auto;
   grid-row: auto;
