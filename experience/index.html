@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Experience Vector Suite — technical and production information for presenters and venues."
+    />
+    <title>Experience Vector Suite — VECTOR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body class="page-about page-experience">
+    <a href="../" class="brand-logo brand-logo--corner" id="brand-logo" aria-label="VECTOR — home">
+      <img src="../assets/images/logo.jpg" alt="" width="360" height="154" />
+    </a>
+
+    <header class="site-header site-header--visible" id="site-header">
+      <div class="site-header__spacer" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="site-header__menu-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        Menu
+      </button>
+      <nav class="site-header__nav" id="site-nav">
+        <a href="../#works" class="site-header__link">Works</a>
+        <a href="../about/" class="site-header__link">About</a>
+        <a href="../#contact" class="site-header__link">Contact</a>
+        <a href="./" class="site-header__cta site-header__cta--current" aria-current="page">
+          <span>Experience</span>
+          <span class="site-header__cta-icon" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="page-about__main">
+      <article class="experience-page">
+        <div class="experience-page__inner">
+          <h1 class="experience-page__title">Experience Vector Suite</h1>
+          <p class="experience-page__lead">
+            Technical and production information for presenters, festivals, and
+            venues interested in hosting VECTOR works. Detailed riders and
+            specifications will be expanded as materials are finalized.
+          </p>
+
+          <div class="producing-grid">
+            <div class="producing-block">
+              <h2 class="producing-block__title">Performance works (360, LIVE, AI)</h2>
+              <ul>
+                <li>Mixed-reality stage or black-box with projection mapping capability</li>
+                <li>Motion capture or tracking infrastructure (work-specific)</li>
+                <li>LED or projection surfaces; configurable lighting plot</li>
+                <li>Rehearsal blocks for tech integration with dancers and digital media</li>
+                <li>Technical director and VECTOR creative team on site for load-in</li>
+              </ul>
+            </div>
+            <div class="producing-block">
+              <h2 class="producing-block__title">Interactive installations (INTERACT, GENAI DEMO)</h2>
+              <ul>
+                <li>Gallery or atrium footprint with controlled lighting</li>
+                <li>INTERACT: depth camera(s), projection, spatial audio</li>
+                <li>GENAI DEMO: multi-user compute, display, and full-body input devices</li>
+                <li>360 (performance): VR headsets or dome / headset stations with sanitation workflow</li>
+                <li>Staffed orientation and documented accessibility accommodations</li>
+              </ul>
+            </div>
+            <div class="producing-block producing-block--wide">
+              <h2 class="producing-block__title">General</h2>
+              <ul>
+                <li>Power, network, and secure storage for media assets</li>
+                <li>Load-in / load-out windows aligned with union or venue policies</li>
+                <li>Marketing assets and credit language provided by VECTOR</li>
+              </ul>
+              <p class="producing-note">
+                For touring packs, budgets, and venue questionnaires, please
+                <a href="../#contact">contact us</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> VECTOR. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="../js/app.js"></script>
+  </body>
+</html>

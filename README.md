@@ -16,9 +16,12 @@ After enabling Pages on the `main` branch, the site will be available at:
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | Single-page layout: splash, about, works, producing, research, contact |
+| `index.html` | Home: hero, intro, works hub, contact |
+| `about/index.html` | About page at `/about/` (includes research) |
+| `experience/index.html` | Experience Vector Suite (producing / venue info) at `/experience/` |
+| `works/performance/`, `works/interactive/` | Work category detail pages |
 | `css/main.css` | Styles |
-| `js/app.js` | Splash fade, navigation, session skip for return visits |
+| `js/app.js` | Lenis smooth scroll, GSAP ScrollTrigger hero logo motion, navigation |
 | `assets/images/` | Logo and work placeholders (replace with final media) |
 
 ## Development

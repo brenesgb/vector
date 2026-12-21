@@ -16,24 +16,13 @@
     />
     <link rel="stylesheet" href="css/main.css" />
   </head>
-  <body>
-  <div id="splash" class="splash" role="dialog" aria-label="Welcome">
-    <div class="splash__inner">
-      <img
-        src="assets/images/logo.svg"
-        alt="VECTOR"
-        class="splash__logo"
-        width="280"
-        height="120"
-      />
-      <button type="button" class="splash__enter" id="splash-enter">
-        Enter
-      </button>
-    </div>
-  </div>
+  <body class="page-home">
+  <a href="#top" class="brand-logo" id="brand-logo" aria-label="VECTOR — back to top">
+    <img src="assets/images/logo.jpg" alt="" width="360" height="154" />
+  </a>
 
-  <header class="site-header" id="site-header" hidden>
-    <a href="#" class="site-header__brand" data-scroll-top>VECTOR</a>
+  <header class="site-header" id="site-header">
+    <div class="site-header__spacer" aria-hidden="true"></div>
     <button
       type="button"
       class="site-header__menu-toggle"
@@ -44,212 +33,83 @@
       Menu
     </button>
     <nav class="site-header__nav" id="site-nav">
-      <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#producing">Producing</a>
-      <a href="#research">Research</a>
-      <a href="#contact">Contact</a>
+      <a href="#works" class="site-header__link">Works</a>
+      <a href="about/" class="site-header__link">About</a>
+      <a href="#contact" class="site-header__link">Contact</a>
+      <a href="experience/" class="site-header__cta">
+        <span>Experience</span>
+        <span class="site-header__cta-icon" aria-hidden="true">→</span>
+      </a>
     </nav>
   </header>
 
-  <main id="main-content" aria-hidden="true">
-    <section id="about" class="section section--about">
-      <div class="section__inner">
-        <h1 class="section__title">About</h1>
-        <p class="lead">
-          VECTOR explores embodied sensation through screendance, immersive
-          installation, and live mixed-reality performance. Our works invite
-          audiences and participants to shift perspective—inside and outside the
-          dance—using movement, custom avatars, responsive environments, and
-          generative technologies as co-creative partners.
+  <main id="main-content">
+    <section id="top" class="hero" aria-label="VECTOR">
+      <div class="hero__footer">
+        <p class="hero__tags">
+          Immersive Screendance, Participatory Installation, XR Performance, and a GenAI Experience
         </p>
-        <p>
-          From 360° virtual reality to participatory projection spaces and
-          stage-scale mixed reality, VECTOR connects choreographic practice with
-          technical research in service of presence, play, and sensory
-          awareness.
-        </p>
+        <a href="#works" class="hero__cta">
+          <span>Explore the Vector Suite</span>
+          <span class="hero__cta-icon" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <section id="works" class="section section--works">
-      <div class="section__inner">
-        <h2 class="section__title">Works</h2>
-
-        <div class="works-category">
-          <h3 class="works-category__title">Performance</h3>
-          <div class="works-grid">
-            <article class="work-card">
-              <div class="work-card__media">
-                <img
-                  src="assets/images/works/live.svg"
-                  alt=""
-                  width="640"
-                  height="360"
-                />
-              </div>
-              <h4 class="work-card__name">VECTOR:LIVE</h4>
-              <p class="work-card__tagline">Live mixed-reality dance performance</p>
-              <p class="work-card__description">
-                Choreographic performance integrating live dancers with digital
-                visual effects and avatars in a shared performance space.
-              </p>
-            </article>
-
-            <article class="work-card">
-              <div class="work-card__media">
-                <img
-                  src="assets/images/works/ai.svg"
-                  alt=""
-                  width="640"
-                  height="360"
-                />
-              </div>
-              <h4 class="work-card__name">VECTOR:AI</h4>
-              <p class="work-card__tagline">
-                Live performance with generative AI agents
-              </p>
-              <p class="work-card__description">
-                A mixed-reality performance combining live dancers, digital
-                media, and generative AI agents as co-creative partners.
-              </p>
-            </article>
-          </div>
-        </div>
-
-        <div class="works-category">
-          <h3 class="works-category__title">Interactive exhibitions</h3>
-          <div class="works-grid">
-            <article class="work-card">
-              <div class="work-card__media">
-                <img
-                  src="assets/images/works/360.svg"
-                  alt=""
-                  width="640"
-                  height="360"
-                />
-              </div>
-              <h4 class="work-card__name">VECTOR:360</h4>
-              <p class="work-card__tagline">360° virtual-reality screendance film</p>
-              <p class="work-card__description">
-                A five-minute embodied viewing experience that shifts audiences
-                between perspectives inside and outside the dance, using custom
-                avatars and audiovisual effects to highlight embodied sensation.
-              </p>
-            </article>
-
-            <article class="work-card">
-              <div class="work-card__media">
-                <img
-                  src="assets/images/works/interact.svg"
-                  alt=""
-                  width="640"
-                  height="360"
-                />
-              </div>
-              <h4 class="work-card__name">VECTOR:INTERACT</h4>
-              <p class="work-card__tagline">Immersive participatory installation</p>
-              <p class="work-card__description">
-                A responsive projection environment that transforms visitors’
-                movement into real-time visual and sonic interactions, inviting
-                play, creativity, sensory awareness, and immersion through
-                movement.
-              </p>
-            </article>
-
-            <article class="work-card">
-              <div class="work-card__media">
-                <img
-                  src="assets/images/works/genai.svg"
-                  alt=""
-                  width="640"
-                  height="360"
-                />
-              </div>
-              <h4 class="work-card__name">VECTOR:GENAI</h4>
-              <p class="work-card__tagline">Multi-user generative AI demonstration</p>
-              <p class="work-card__description">
-                A bespoke generative AI system, using full-bodied movement as
-                input and output, to support real-time, movement-based, multi-user
-                creative exchange with generative AI dance partners.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
+    <section id="intro" class="intro-statement" aria-label="Introduction">
+      <p class="intro-statement__text">
+        A creative-practice project exploring embodied attention, perception and
+        movement-based co-creation, where dancers, audiences and computational
+        systems are brought into responsive artistic relationships.
+      </p>
     </section>
 
-    <section id="producing" class="section section--producing">
-      <div class="section__inner">
-        <h2 class="section__title">Producing</h2>
-        <p class="lead">
-          Technical and production information for presenters, festivals, and
-          venues interested in hosting VECTOR works. Detailed riders and
-          specifications will be expanded as materials are finalized.
-        </p>
+    <section id="works" class="section section--works-hub" aria-label="Works">
+      <div class="works-hub__grid">
+        <a href="works/performance/" class="works-hub__tile works-hub__tile--has-video" data-works-video>
+          <div class="works-hub__tile-media" aria-hidden="true">
+            <img
+              class="works-hub__tile-img"
+              src="assets/images/works/performance-hub.jpg"
+              alt=""
+              width="1600"
+              height="1067"
+            />
+            <div class="works-hub__tile-dim"></div>
+            <div class="works-hub__tile-video-wrap">
+              <video
+                class="works-hub__tile-video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-src="assets/video/performance-preview.mp4"
+              ></video>
+            </div>
+          </div>
+          <div class="works-hub__tile-body">
+            <h2 class="works-hub__tile-title">Performance works</h2>
+            <p class="works-hub__tile-meta">VECTOR:AI · LIVE · 360</p>
+            <span class="works-hub__tile-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
 
-        <div class="producing-grid">
-          <div class="producing-block">
-            <h3>Performance works (LIVE, AI)</h3>
-            <ul>
-              <li>Mixed-reality stage or black-box with projection mapping capability</li>
-              <li>Motion capture or tracking infrastructure (work-specific)</li>
-              <li>LED or projection surfaces; configurable lighting plot</li>
-              <li>Rehearsal blocks for tech integration with dancers and digital media</li>
-              <li>Technical director and VECTOR creative team on site for load-in</li>
-            </ul>
+        <a href="works/interactive/" class="works-hub__tile works-hub__tile--has-media">
+          <div class="works-hub__tile-media" aria-hidden="true">
+            <img
+              class="works-hub__tile-img"
+              src="assets/images/works/interact.svg"
+              alt=""
+              width="640"
+              height="360"
+            />
           </div>
-          <div class="producing-block">
-            <h3>Interactive exhibitions (360, INTERACT, GENAI)</h3>
-            <ul>
-              <li>Gallery or atrium footprint with controlled lighting</li>
-              <li>INTERACT: depth camera(s), projection, spatial audio</li>
-              <li>360: VR headsets or dome / headset stations with sanitation workflow</li>
-              <li>GENAI: multi-user compute, display, and full-body input devices</li>
-              <li>Staffed orientation and documented accessibility accommodations</li>
-            </ul>
+          <div class="works-hub__tile-body">
+            <h2 class="works-hub__tile-title">Interactive installations</h2>
+            <p class="works-hub__tile-meta">VECTOR:GENAI DEMO · INTERACT</p>
+            <span class="works-hub__tile-arrow" aria-hidden="true">→</span>
           </div>
-          <div class="producing-block producing-block--wide">
-            <h3>General</h3>
-            <ul>
-              <li>Power, network, and secure storage for media assets</li>
-              <li>Load-in / load-out windows aligned with union or venue policies</li>
-              <li>Marketing assets and credit language provided by VECTOR</li>
-            </ul>
-            <p class="producing-note">
-              For touring packs, budgets, and venue questionnaires, please
-              <a href="#contact">contact us</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="section section--research">
-      <div class="section__inner">
-        <h2 class="section__title">Research &amp; publications</h2>
-        <p class="lead">
-          Selected research outputs and presentations. Links and full citations
-          will be added as they are published.
-        </p>
-        <ul class="research-list">
-          <li class="research-item">
-            <span class="research-item__title">Embodied XR and screendance practice</span>
-            <span class="research-item__meta">Publication — forthcoming</span>
-          </li>
-          <li class="research-item">
-            <span class="research-item__title">
-              Participatory installation and real-time movement interaction
-            </span>
-            <span class="research-item__meta">Conference presentation — forthcoming</span>
-          </li>
-          <li class="research-item">
-            <span class="research-item__title">
-              Generative AI agents in live choreographic performance
-            </span>
-            <span class="research-item__meta">Research demonstration — forthcoming</span>
-          </li>
-        </ul>
+        </a>
       </div>
     </section>
 
@@ -261,16 +121,19 @@
           research partnerships are welcome.
         </p>
         <p class="contact-email">
-          <a href="mailto:hello@vectorxr.net">hello@vectorxr.net</a>
+          <a href="mailto:b.weber@auckland.ac.nz">b.weber@auckland.ac.nz</a>
         </p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" hidden>
+  <footer class="site-footer">
     <p>&copy; <span id="year"></span> VECTOR. All rights reserved.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="js/app.js"></script>
   </body>
 </html>
