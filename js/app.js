@@ -274,7 +274,7 @@
 
       if (videoWrap && !reduceMotion) {
         videoWrap.addEventListener("animationend", function (e) {
-          if (e.animationName === "works-hub-video-fade-out") {
+          if (e.animationName === "works-hub-video-wrap-up") {
             tile.classList.remove("works-hub__tile--video-closing");
           }
         });

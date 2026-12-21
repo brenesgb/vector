@@ -616,7 +616,8 @@ main {
   opacity: 0;
   transform: translate(-50%, -50%);
   border-radius: var(--works-hub-video-radius);
-  clip-path: inset(50% 50% 50% 50% round var(--works-hub-video-radius));
+  -webkit-clip-path: inset(50% 50% 50% 50% round 0.65rem);
+  clip-path: inset(50% 50% 50% 50% round 0.65rem);
   will-change: clip-path, opacity;
 }
 
@@ -628,66 +629,53 @@ main {
   border-radius: var(--works-hub-video-radius);
 }
 
-/* Phase 1: center → full width. Phase 2: slit → full height (Elias-style). */
-@keyframes works-hub-video-unwrap-h {
-  from {
-    clip-path: inset(50% 50% 50% 50% round var(--works-hub-video-radius));
+/* One animation per state — dual clip-path animations break on several browsers. */
+@keyframes works-hub-video-unwrap {
+  0% {
+    -webkit-clip-path: inset(50% 50% 50% 50% round 0.65rem);
+    clip-path: inset(50% 50% 50% 50% round 0.65rem);
+    opacity: 1;
   }
-  to {
-    clip-path: inset(50% 0% 50% 0% round var(--works-hub-video-radius));
+  45% {
+    -webkit-clip-path: inset(50% 0% 50% 0% round 0.65rem);
+    clip-path: inset(50% 0% 50% 0% round 0.65rem);
   }
-}
-
-@keyframes works-hub-video-unwrap-v {
-  from {
-    clip-path: inset(50% 0% 50% 0% round var(--works-hub-video-radius));
-  }
-  to {
-    clip-path: inset(0% round var(--works-hub-video-radius));
-  }
-}
-
-@keyframes works-hub-video-wrap-up-v {
-  from {
-    clip-path: inset(0% round var(--works-hub-video-radius));
-  }
-  to {
-    clip-path: inset(50% 0% 50% 0% round var(--works-hub-video-radius));
+  100% {
+    -webkit-clip-path: inset(0% round 0.65rem);
+    clip-path: inset(0% round 0.65rem);
+    opacity: 1;
   }
 }
 
-@keyframes works-hub-video-wrap-up-h {
-  from {
-    clip-path: inset(50% 0% 50% 0% round var(--works-hub-video-radius));
+@keyframes works-hub-video-wrap-up {
+  0% {
+    -webkit-clip-path: inset(0% round 0.65rem);
+    clip-path: inset(0% round 0.65rem);
+    opacity: 1;
   }
-  to {
-    clip-path: inset(50% 50% 50% 50% round var(--works-hub-video-radius));
+  55% {
+    -webkit-clip-path: inset(50% 0% 50% 0% round 0.65rem);
+    clip-path: inset(50% 0% 50% 0% round 0.65rem);
   }
-}
-
-.works-hub__tile--has-video.works-hub__tile--video-reveal .works-hub__tile-video-wrap {
-  opacity: 1;
-  animation:
-    works-hub-video-unwrap-h 0.42s cubic-bezier(0.33, 1, 0.68, 1) forwards,
-    works-hub-video-unwrap-v 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
-}
-
-.works-hub__tile--has-video.works-hub__tile--video-closing .works-hub__tile-video-wrap {
-  animation:
-    works-hub-video-wrap-up-v 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards,
-    works-hub-video-wrap-up-h 0.34s cubic-bezier(0.4, 0, 0.2, 1) 0.38s forwards,
-    works-hub-video-fade-out 0.2s ease 0.62s forwards;
-}
-
-@keyframes works-hub-video-fade-out {
-  to {
+  100% {
+    -webkit-clip-path: inset(50% 50% 50% 50% round 0.65rem);
+    clip-path: inset(50% 50% 50% 50% round 0.65rem);
     opacity: 0;
   }
 }
 
+.works-hub__tile--has-video.works-hub__tile--video-reveal .works-hub__tile-video-wrap {
+  animation: works-hub-video-unwrap 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.works-hub__tile--has-video.works-hub__tile--video-closing .works-hub__tile-video-wrap {
+  animation: works-hub-video-wrap-up 0.82s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .works-hub__tile-video-wrap {
-    clip-path: inset(0% round var(--works-hub-video-radius));
+    -webkit-clip-path: inset(0% round 0.65rem);
+    clip-path: inset(0% round 0.65rem);
     transition: opacity 0.45s ease;
   }
 
