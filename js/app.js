@@ -291,10 +291,14 @@
 
   function initPresCarousels() {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var MARQUEE_MIN_ITEMS = 4;
 
     document.querySelectorAll(".work-entry__presentations").forEach(function (section) {
       var list = section.querySelector(".work-pres-list");
       if (!list || section.querySelector(".work-pres-carousel")) return;
+
+      var itemCount = list.querySelectorAll(".work-pres-list__item").length;
+      section.setAttribute("data-pres-count", String(itemCount));
 
       list.classList.add("work-pres-list--horizontal");
 
@@ -309,10 +313,13 @@
       carousel.appendChild(track);
       track.appendChild(list);
 
-      if (reduceMotion) {
-        carousel.classList.add("work-pres-carousel--static");
+      var useStatic = reduceMotion || itemCount < MARQUEE_MIN_ITEMS;
+      if (useStatic) {
+        carousel.classList.add("work-pres-carousel--static", "work-pres-carousel--align-start");
         return;
       }
+
+      carousel.classList.add("work-pres-carousel--marquee");
 
       var clone = list.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");

@@ -11,6 +11,7 @@
   --header-height: 4.5rem;
   --header-pad-x: 1.5rem;
   --space-section: clamp(4rem, 10vw, 7rem);
+  --works-content-inset: max(var(--header-pad-x), calc((100vw - var(--max-width)) / 2));
 }
 
 *,
@@ -961,6 +962,126 @@ main {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--color-text-muted);
+}
+
+.work-pres-carousel--align-start .work-pres-carousel__track {
+  padding-left: var(--works-content-inset);
+  padding-right: var(--works-content-inset);
+}
+
+.work-pres-carousel--marquee .work-pres-carousel__track {
+  padding-left: var(--works-content-inset);
+}
+
+.work-pres-carousel--static.work-pres-carousel--align-start {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+/* Performance / interactive detail — full-width hero + overlaid piece titles */
+.page-performance,
+.page-interactive .work-entry--hero {
+  display: block;
+  border-top: none;
+  padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+}
+
+.page-performance,
+.page-interactive .work-entry--hero + .work-entry--hero {
+  border-top: 1px solid var(--color-border);
+}
+
+.page-performance,
+.page-interactive .work-entry__hero {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  min-height: clamp(22rem, 55vw, 36rem);
+  overflow: hidden;
+}
+
+.page-performance,
+.page-interactive .work-entry__media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 0;
+  background: var(--color-bg-elevated);
+}
+
+.page-performance,
+.page-interactive .work-entry__media img,
+.page-performance,
+.page-interactive .work-entry__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-performance,
+.page-interactive .work-entry__hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    transparent 72%
+  );
+}
+
+.page-performance,
+.page-interactive .work-entry__intro {
+  position: absolute;
+  z-index: 2;
+  left: var(--works-content-inset);
+  right: var(--works-content-inset);
+  bottom: 0;
+  padding: clamp(1.25rem, 4vw, 2.25rem) 0;
+  max-width: calc(var(--max-width) + var(--header-pad-x) * 2);
+}
+
+.page-performance,
+.page-interactive .work-entry__name {
+  grid-column: auto;
+  grid-row: auto;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.page-performance,
+.page-interactive .work-entry__tagline {
+  grid-column: auto;
+  grid-row: auto;
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  color: var(--color-accent);
+}
+
+.page-performance,
+.page-interactive .work-entry__description {
+  grid-column: auto;
+  grid-row: auto;
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  max-width: 42rem;
+}
+
+.page-performance,
+.page-interactive .work-entry__presentations {
+  grid-column: auto;
+  grid-row: auto;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
 }
 
 @media (max-width: 768px) {
