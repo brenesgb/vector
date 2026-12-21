@@ -239,11 +239,20 @@
   }
 
   function initWorksHubHoverVideos() {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     document.querySelectorAll("[data-works-video]").forEach(function (tile) {
       var video = tile.querySelector(".works-hub__tile-video");
+      var videoWrap = tile.querySelector(".works-hub__tile-video-wrap");
       if (!video) return;
 
-      function playVideo() {
+      function revealVideo() {
+        tile.classList.remove("works-hub__tile--video-closing");
+        tile.classList.remove("works-hub__tile--video-reveal");
+        if (videoWrap) {
+          void videoWrap.offsetWidth;
+        }
+        tile.classList.add("works-hub__tile--video-reveal");
         loadWorksHubVideo(video);
         var playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
@@ -251,16 +260,31 @@
         }
       }
 
-      function pauseVideo() {
+      function hideVideo() {
+        tile.classList.remove("works-hub__tile--video-reveal");
+        if (reduceMotion) {
+          video.pause();
+          video.currentTime = 0;
+          return;
+        }
+        tile.classList.add("works-hub__tile--video-closing");
         video.pause();
         video.currentTime = 0;
       }
 
-      tile.addEventListener("mouseenter", playVideo);
-      tile.addEventListener("mouseleave", pauseVideo);
-      tile.addEventListener("focusin", playVideo);
+      if (videoWrap && !reduceMotion) {
+        videoWrap.addEventListener("animationend", function (e) {
+          if (e.animationName === "works-hub-video-fade-out") {
+            tile.classList.remove("works-hub__tile--video-closing");
+          }
+        });
+      }
+
+      tile.addEventListener("mouseenter", revealVideo);
+      tile.addEventListener("mouseleave", hideVideo);
+      tile.addEventListener("focusin", revealVideo);
       tile.addEventListener("focusout", function (e) {
-        if (!tile.contains(e.relatedTarget)) pauseVideo();
+        if (!tile.contains(e.relatedTarget)) hideVideo();
       });
     });
   }
