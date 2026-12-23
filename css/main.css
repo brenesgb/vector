@@ -289,22 +289,14 @@ body.nav-ready .site-header {
 }
 
 .about-page {
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--header-pad-x) var(--space-section);
+  --about-pad-left: clamp(2rem, 4.5vw, 3.25rem);
+  padding: 0;
   border-bottom: 1px solid var(--color-border);
 }
 
 .about-page__inner {
   max-width: var(--max-width);
   margin: 0 auto;
-}
-
-.about-page__title {
-  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
-  font-size: clamp(3.25rem, 12vw, 7.5rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: var(--color-text);
 }
 
 .about-page__block {
@@ -393,6 +385,288 @@ body.nav-ready .site-header {
 
   .team-member__sep {
     display: none;
+  }
+}
+
+.about-hero {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: min(88vh, 48rem);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #000;
+}
+
+.about-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 11, 0.2) 0%,
+    rgba(10, 10, 11, 0.45) 42%,
+    rgba(10, 10, 11, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.about-hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(2rem, 6vw, 3.5rem) var(--header-pad-x) clamp(2.5rem, 7vw, 4rem);
+  padding-left: var(--about-pad-left);
+}
+
+.about-hero__title {
+  margin: 0;
+  font-size: clamp(3.25rem, 14vw, 8.5rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--color-text);
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.55);
+}
+
+.about-hero__tagline {
+  margin: 0.85rem 0 0;
+  max-width: 18ch;
+  font-size: clamp(1.25rem, 3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+
+.about-hero__sound {
+  position: absolute;
+  right: var(--header-pad-x);
+  bottom: clamp(1.25rem, 4vw, 2rem);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--color-text);
+  background: rgba(10, 10, 11, 0.65);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.about-hero__sound-icon {
+  display: block;
+}
+
+.about-hero__sound-icon--on {
+  display: none;
+}
+
+.about-hero__sound[aria-pressed="true"] .about-hero__sound-icon--muted {
+  display: none;
+}
+
+.about-hero__sound[aria-pressed="true"] .about-hero__sound-icon--on {
+  display: block;
+}
+
+.about-hero__sound[aria-pressed="true"] {
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.about-body {
+  padding: clamp(2.5rem, 6vw, 4rem) var(--header-pad-x) var(--space-section);
+  padding-left: var(--about-pad-left);
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  max-width: none;
+}
+
+.about-intro__heading {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  position: sticky;
+  top: calc(var(--header-height) + 1rem);
+}
+
+.about-intro__copy {
+  font-size: clamp(1.05rem, 1.2vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.about-intro__copy p {
+  margin: 0;
+  max-width: 62rem;
+}
+
+.about-cast {
+  margin: 0 calc(50% - 50vw) clamp(2.5rem, 6vw, 4rem);
+  width: 100vw;
+  overflow: hidden;
+  background: var(--color-bg-elevated);
+}
+
+.about-cast img {
+  display: block;
+  width: 100%;
+  max-height: min(78vh, 52rem);
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.about-team {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.about-team__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+.about-team__grid .team-member {
+  margin: 0;
+  padding: 1.35rem 1.25rem;
+  max-width: none;
+  border: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.about-team__grid .team-member:first-of-type {
+  margin-top: 0;
+  padding-top: 1.35rem;
+}
+
+.about-tours-wrap {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.about-tours-wrap__head {
+  display: grid;
+  grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: end;
+  margin-bottom: 1.75rem;
+  max-width: none;
+}
+
+.about-tours-wrap__head .about-page__text {
+  max-width: 42rem;
+}
+
+.about-tours__presentations {
+  margin-top: 0;
+}
+
+.about-tours__presentations .work-pres-carousel--static .work-pres-list--horizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  padding-left: var(--header-pad-x);
+  padding-right: var(--header-pad-x);
+  box-sizing: border-box;
+}
+
+.about-tours__presentations .work-pres-carousel--static .work-pres-list--horizontal .work-pres-list__item {
+  width: auto;
+  min-height: 8.5rem;
+}
+
+.about-tours__presentations.work-entry__presentations {
+  max-width: none;
+}
+
+.about-research {
+  max-width: none;
+}
+
+.about-research .about-page__heading {
+  margin-bottom: 0.65rem;
+}
+
+.about-research > .about-page__text {
+  max-width: 52rem;
+}
+
+.research-list--about-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+
+.research-list--about-cols .research-item {
+  break-inside: avoid;
+}
+
+.about-page [data-about-reveal] {
+  opacity: 1;
+}
+
+.about-page .research-item__title {
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.about-page .research-item__title a {
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.about-page .research-item__title a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 1024px) {
+  .about-team__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .research-list--about-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 719px) {
+  .about-hero {
+    min-height: min(72vh, 26rem);
+  }
+
+  .about-intro,
+  .about-tours-wrap__head {
+    grid-template-columns: 1fr;
+  }
+
+  .about-intro__heading {
+    position: static;
   }
 }
 

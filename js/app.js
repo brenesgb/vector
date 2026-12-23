@@ -25,6 +25,8 @@
   var yearEl = document.getElementById("year");
   var lenis = null;
   var gsapCtx = null;
+  var aboutGsapCtx = null;
+  var aboutResizeTimer = null;
   var resizeTimer = null;
 
   if (yearEl) {
@@ -293,7 +295,9 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var MARQUEE_MIN_ITEMS = 4;
 
-    document.querySelectorAll(".work-entry__presentations").forEach(function (section) {
+    document
+      .querySelectorAll(".work-entry__presentations, .about-tours__presentations")
+      .forEach(function (section) {
       var list = section.querySelector(".work-pres-list");
       if (!list || section.querySelector(".work-pres-carousel")) return;
 
@@ -332,6 +336,106 @@
     });
   }
 
+  function destroyAboutMotion() {
+    if (aboutGsapCtx) {
+      aboutGsapCtx.revert();
+      aboutGsapCtx = null;
+    }
+  }
+
+  function initAboutHeroVideo() {
+    var hero = document.getElementById("about-hero");
+    if (!hero) return;
+
+    var video = hero.querySelector(".about-hero__video");
+    var soundBtn = document.getElementById("about-hero-sound");
+
+    function ensurePlay() {
+      if (!video) return;
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+    }
+
+    if (video) {
+      ensurePlay();
+      video.addEventListener("loadeddata", ensurePlay);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) ensurePlay();
+      });
+    }
+
+    if (soundBtn && video) {
+      soundBtn.addEventListener("click", function () {
+        var soundOn = soundBtn.getAttribute("aria-pressed") !== "true";
+        soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+        soundBtn.setAttribute(
+          "aria-label",
+          soundOn ? "Mute intro video" : "Unmute intro video"
+        );
+        video.muted = !soundOn;
+        ensurePlay();
+      });
+    }
+  }
+
+  function initAboutScrollMotion() {
+    var aboutArticle = document.querySelector(".about-page");
+    var hero = document.getElementById("about-hero");
+    var cast = document.getElementById("about-cast");
+    if (!aboutArticle) return;
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      document.body.classList.add("is-reduced-motion");
+      return;
+    }
+
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+      return;
+    }
+
+    destroyAboutMotion();
+    gsap.registerPlugin(ScrollTrigger);
+
+    aboutGsapCtx = gsap.context(function () {
+      if (hero) {
+        var heroVideo = hero.querySelector(".about-hero__video");
+        if (heroVideo) {
+          gsap.to(heroVideo, {
+            scale: 1.14,
+            y: 48,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.55,
+            },
+          });
+        }
+      }
+
+      if (cast && viewportWidth() >= 720) {
+        gsap.fromTo(
+          cast.querySelector("img"),
+          { scale: 1.08 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: cast,
+              start: "top 95%",
+              end: "center center",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+    }, aboutArticle);
+  }
+
   function initAboutPage() {
     document.body.classList.add("is-scrolled", "nav-ready");
     document.documentElement.style.setProperty(
@@ -342,6 +446,21 @@
     initNav();
     initPresCarousels();
     initWorksHubHoverVideos();
+    initAboutHeroVideo();
+    initAboutScrollMotion();
+
+    window.addEventListener("resize", function () {
+      clearTimeout(aboutResizeTimer);
+      aboutResizeTimer = setTimeout(function () {
+        if (typeof ScrollTrigger !== "undefined") {
+          destroyAboutMotion();
+          initAboutScrollMotion();
+          ScrollTrigger.refresh();
+        } else {
+          destroyAboutMotion();
+        }
+      }, 220);
+    });
   }
 
   function initMotion() {

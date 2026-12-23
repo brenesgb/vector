@@ -45,41 +45,97 @@
 
     <main id="main-content" class="page-about__main">
       <article class="about-page">
-        <div class="about-page__inner">
-          <h1 class="about-page__title">About</h1>
+        <header class="about-hero" id="about-hero">
+          <video
+            class="about-hero__video"
+            src="../assets/video/team-mvi-9315.mp4"
+            poster="../assets/images/about/team-wall.jpg"
+            muted
+            autoplay
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="about-hero__shade" aria-hidden="true"></div>
+          <div class="about-hero__content">
+            <h1 class="about-hero__title">About</h1>
+            <p class="about-hero__tagline">creative-practice project</p>
+          </div>
+          <button
+            type="button"
+            class="about-hero__sound"
+            id="about-hero-sound"
+            aria-pressed="false"
+            aria-label="Unmute intro video"
+          >
+            <svg
+              class="about-hero__sound-icon about-hero__sound-icon--muted"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg
+              class="about-hero__sound-icon about-hero__sound-icon--on"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+        </header>
 
-          <section class="about-page__block" aria-labelledby="about-intro-heading">
-            <h2 id="about-intro-heading" class="about-page__heading">creative-practice project</h2>
-            <p class="about-page__text">
-              spanning choreography, immersive screendance, participatory installation,
-              virtual and mixed-reality performance, and generative AI. The works are
-              supported by our research demonstrating our digital effects increase
-              audience members creativity, encourage social connection, and alter their
-              movement and perception. The Vector suite explores embodied attention,
-              perception and movement-based co-creation by bringing dancers,
-              audiences, and computational systems into responsive artistic
-              relationships. The suite includes a 360° virtual-reality film, a
-              projected real-time, full-bodied immersive and interactive installation,
-              live performances with digital effects, and multi-user generative AI
-              systems.
-            </p>
+        <div class="about-body">
+          <section class="about-intro" aria-labelledby="about-intro-heading">
+            <h2 id="about-intro-heading" class="about-intro__heading">What we do</h2>
+            <div class="about-intro__copy">
+              <p>
+                spanning choreography, immersive screendance, participatory installation,
+                virtual and mixed-reality performance, and generative AI. The works are
+                supported by our research demonstrating our digital effects increase
+                audience members creativity, encourage social connection, and alter their
+                movement and perception. The Vector suite explores embodied attention,
+                perception and movement-based co-creation by bringing dancers,
+                audiences, and computational systems into responsive artistic
+                relationships. The suite includes a 360° virtual-reality film, a
+                projected real-time, full-bodied immersive and interactive installation,
+                live performances with digital effects, and multi-user generative AI
+                systems.
+              </p>
+            </div>
           </section>
 
-          <section class="about-page__block" aria-labelledby="about-tours-heading">
-            <h2 id="about-tours-heading" class="about-page__heading">Tours</h2>
-            <p class="about-page__text">
-              Its work has been presented internationally across Europe, North and
-              South America, and Australasia through festivals, galleries, workshops
-              and master classes, universities, conferences and specialist performance
-              venues. Presentations are scalable across black-box theatres, public
-              spaces, galleries, and festival contexts, with formats ranging from
-              headset-based encounters to large-scale projection and live performance.
-            </p>
-          </section>
+          <figure class="about-cast" id="about-cast">
+            <img
+              src="../assets/images/about/team-wall.jpg"
+              alt="Four members of the Vector team in black, hands on a wall, looking back at the camera"
+              width="1600"
+              height="1067"
+              loading="lazy"
+            />
+          </figure>
 
-          <section class="about-page__block" aria-labelledby="about-team-heading">
+          <section class="about-team" id="about-team-section" aria-labelledby="about-team-heading">
             <h2 id="about-team-heading" class="about-page__heading">Creative Team</h2>
-
+            <div class="about-team__grid">
             <section class="team-member" aria-labelledby="team-weber">
               <h3 class="team-member__header" id="team-weber">
                 <span class="team-member__name">REBECCA (BECCA) WEBER</span>
@@ -146,30 +202,191 @@
                 multimodal artistic practice.
               </p>
             </section>
+            </div>
           </section>
 
-          <section class="about-page__block" aria-labelledby="about-research-heading">
-            <h2 id="about-research-heading" class="about-page__heading">Research &amp; publications</h2>
+          <section class="about-tours-wrap" aria-labelledby="about-tours-heading">
+            <div class="about-tours-wrap__head">
+              <h2 id="about-tours-heading" class="about-page__heading">Tours</h2>
+              <p class="about-page__text">
+                Presented internationally across Europe, North and South America, and
+                Australasia through festivals, galleries, workshops and master classes,
+                universities, conferences and specialist performance venues—scalable from
+                headset-based encounters to large-scale projection and live performance.
+              </p>
+            </div>
+            <div class="about-tours__presentations work-entry__presentations">
+              <ul class="work-pres-list">
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">23–30 January 2025 · PUCP · Lima, Peru</p>
+                  <p class="work-pres-list__detail">
+                    <strong>VectorAI</strong> — invited lecture and workshop series, LABXR
+                    community. Weber, R.
+                  </p>
+                </li>
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">23–30 January 2025 · ENSAD · Lima, Peru</p>
+                  <p class="work-pres-list__detail">
+                    <strong>Vector: Artist Workshops</strong> — Weber, R., &amp; Cook, J.
+                  </p>
+                </li>
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">
+                    6–19 January 2025 · Santiago a Mil &amp; PUC Chile · Santiago, Chile
+                  </p>
+                  <p class="work-pres-list__detail">
+                    <strong>Vector: Performance-Making with Technology as Collaborator</strong>
+                    — invited lecture and masterclass series. Weber, R.
+                  </p>
+                </li>
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">10–14 June 2024 · UniValle · Cali, Columbia</p>
+                  <p class="work-pres-list__detail">
+                    <strong>Vector: Artist Workshops</strong> — Weber, R., &amp; Cook, J.
+                  </p>
+                </li>
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">2–8 June 2024 · ENSAD · Lima, Peru</p>
+                  <p class="work-pres-list__detail">
+                    <strong>Vector: Artist Workshops</strong> — Weber, R., &amp; Cook, J.
+                  </p>
+                </li>
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">
+                    28 April 2023 · La Semana de la Danza · PUCP · Lima, Peru
+                  </p>
+                  <p class="work-pres-list__detail">
+                    <strong>Vector: Artist Talk</strong> — Weber, R., &amp; Cook, J.
+                  </p>
+                </li>
+                <li class="work-pres-list__item">
+                  <p class="work-pres-list__meta">
+                    13 September 2022 · Dance in XR Forum · PUCP · Lima, Peru
+                  </p>
+                  <p class="work-pres-list__detail">
+                    <strong>Dancing in/Dancing with the Digital</strong> — refereed conference
+                    presentation. Weber, R., &amp; Cook, J.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="about-research" aria-labelledby="about-research-heading">
+            <h2 id="about-research-heading" class="about-page__heading">
+              Research &amp; publications
+            </h2>
             <p class="about-page__text">
-              Selected research outputs and presentations. Links and full citations
-              will be added as they are published.
+              Peer-reviewed publications, conference proceedings, and book chapters.
             </p>
-            <ul class="research-list">
+            <ul class="research-list research-list--about-cols">
               <li class="research-item">
-                <span class="research-item__title">Embodied XR and screendance practice</span>
-                <span class="research-item__meta">Publication — forthcoming</span>
+                <span class="research-item__title">
+                  Lottridge, D.*, Cook, J., &amp; Weber, R.* (2026). “Vector:Interact – A
+                  Participatory Installation for Creative Improvisation.” MOCO ’26 Practice
+                  Work, 10th International Conference on Movement and Computing, 23–25 April
+                  2026, Montpellier, France. ACM, New York, NY, USA, 3 pages. *Co-first
+                  authors.
+                </span>
+                <span class="research-item__meta">MOCO ’26 · Practice Work</span>
               </li>
               <li class="research-item">
                 <span class="research-item__title">
-                  Participatory installation and real-time movement interaction
+                  San Germán Bravo, B., Weber, R., Cook, J., &amp; Lottridge, D. (2026).
+                  “Laban Inspired Visual Effects Influence Perception and Movement.” In
+                  Proceedings of the 10th International Conference on Movement and Computing
+                  (Montpellier, France; MOCO ’26). Association for Computing Machinery, New
+                  York, NY, USA, pp. 1–10.
                 </span>
-                <span class="research-item__meta">Conference presentation — forthcoming</span>
+                <span class="research-item__meta">MOCO ’26 · Proceedings</span>
               </li>
               <li class="research-item">
                 <span class="research-item__title">
-                  Generative AI agents in live choreographic performance
+                  Lottridge, D., Fdili Alaoui, S., Budde, A., Chignell, M., Gomes-Ng, J.,
+                  Cook, J., Davies, R. C., &amp; Weber, R. (2026). “Moving Contexts: How
+                  Culture, Context, and Movement Histories Shape Whole-Body Interaction in
+                  Aesthetic Environments.” In Proceedings of the 10th International
+                  Conference on Movement and Computing (Montpellier, France; MOCO ’26).
+                  Association for Computing Machinery, New York, NY, USA, pp. 1–10.
                 </span>
-                <span class="research-item__meta">Research demonstration — forthcoming</span>
+                <span class="research-item__meta">MOCO ’26 · Proceedings</span>
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Yang, M., Weber, R., &amp; Lottridge, D. (2026). “Designing Generative AI
+                  for Real-Time Multi-User Interaction in Co-Creative Dance.” In Proceedings
+                  of the 10th International Conference on Movement and Computing (Montpellier,
+                  France; MOCO ’26). Association for Computing Machinery, New York, NY, USA,
+                  pp. 1–11.
+                </span>
+                <span class="research-item__meta">MOCO ’26 · Proceedings</span>
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Weber, R., &amp; Lottridge, D. (2026). “Dynamic Abstract Avatars Impact
+                  Dancers’ Sense of Embodiment and Movement Choices.” In Proceedings of the
+                  10th International Conference on Movement and Computing (MOCO ’26).
+                  Association for Computing Machinery, New York, NY, USA, pp. 1–11.
+                </span>
+                <span class="research-item__meta">MOCO ’26 · Proceedings</span>
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Weber, R., &amp; Lottridge, D. (2026). “Working at the Edge of Embodiment,
+                  Technology, and Care in Dance Movement Therapy.” Chapter 16 in
+                  <em>An Art Therapist’s Companion to Understanding Artificial Intelligence:
+                  Exploring the Future of Creativity and Well-Being</em>, ed. Nancy S. Choe.
+                  Routledge.
+                </span>
+                <span class="research-item__meta">Book chapter · Routledge</span>
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Zhou, J., Weber, R., Wen, E., &amp; Lottridge, D. (2025). “Real-Time
+                  Full-body Interaction with AI Dance Models: Responsiveness to Contemporary
+                  Dance.” In Proceedings of the ACM Conference on Intelligent User Interfaces
+                  (IUI ’25).
+                  <a href="https://doi.org/10.1145/3708359.3712077">https://doi.org/10.1145/3708359.3712077</a>.
+                </span>
+                <span class="research-item__meta">IUI ’25 · Ranking: A (CORE)</span>
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Lottridge, D., Weber, R., Cook, J., &amp; Davies, R. (2024). “Centering
+                  Bodies in Space and Place through Virtual Reality Dance Performance: A
+                  Practice-Based Research Perspective.” In Proceedings of the 16th Conference
+                  on Creativity &amp; Cognition (C&amp;C ’24). Association for Computing
+                  Machinery, New York, NY, USA, pp. 185–195.
+                </span>
+                <span class="research-item__meta">C&amp;C ’24 · Ranking: A (CORE)</span>
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Weber, R. (2023). “Digital Dance Practices: A Model for New Mobility in
+                  Performing Arts.” <em>Australasian Drama Studies</em>, (83), pp. 155–190.
+                </span>
+                <span class="research-item__meta"
+                  >Journal · Ranking: Q3, Arts and Humanities (Scimago)</span
+                >
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Weber, R., &amp; Cook, J. (2022). “Choreographic Encounters in XR:
+                  Reflections on Dancing/Dancing with the Digital.” <em>Body, Space, and
+                  Technology</em>, 21(1).
+                  <a href="https://doi.org/10.16995/bst.7980">https://doi.org/10.16995/bst.7980</a>.
+                </span>
+                <span class="research-item__meta"
+                  >Journal · Ranking: Q2, Arts and Humanities (Scimago)</span
+                >
+              </li>
+              <li class="research-item">
+                <span class="research-item__title">
+                  Lottridge, D., Weber, R., McLean, E. R., Williams, H., Cook, J., &amp; Bai,
+                  H. (2022). “Exploring the Design Space for Immersive Embodiment in Dance.”
+                  IEEE VR (IEEE Virtual Reality). Joint first authorship.
+                </span>
+                <span class="research-item__meta">IEEE VR · Ranking: CORE A*</span>
               </li>
             </ul>
           </section>
@@ -182,6 +399,8 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="../js/app.js"></script>
   </body>
 </html>
