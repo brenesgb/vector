@@ -685,10 +685,6 @@ body.nav-ready .site-header {
   .about-intro__heading {
     position: static;
   }
-
-  .experience-paths {
-    grid-template-columns: 1fr;
-  }
 }
 
 .site-header__cta {
@@ -722,6 +718,12 @@ body.nav-ready .site-header {
 
 .site-header__cta:hover .site-header__cta-icon {
   transform: translateX(3px);
+}
+
+.site-header__cta--placeholder {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
 @media (max-width: 640px) {
@@ -1149,6 +1151,58 @@ main {
   max-width: 40rem;
 }
 
+.work-entry__credits {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  max-width: none;
+}
+
+.work-entry__credits-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.work-credits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1.1rem clamp(1.25rem, 3vw, 2.75rem);
+  margin: 0;
+}
+
+.work-credits__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin: 0;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.work-credits__row--wide {
+  grid-column: 1 / -1;
+  max-width: 52rem;
+}
+
+.work-credits__row dt {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.work-credits__row dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
 .work-entry__presentations {
   grid-column: 1 / -1;
   grid-row: 4;
@@ -1400,6 +1454,14 @@ main {
   margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
 }
 
+.page-performance .work-entry__credits,
+.page-interactive .work-entry__credits {
+  grid-column: auto;
+  grid-row: auto;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+  width: 100%;
+}
+
 .page-performance .work-pres-carousel--few.work-pres-carousel--align-start .work-pres-carousel__track,
 .page-interactive .work-pres-carousel--few.work-pres-carousel--align-start .work-pres-carousel__track {
   padding-left: 0;
@@ -1436,6 +1498,7 @@ main {
   .work-entry__name,
   .work-entry__tagline,
   .work-entry__description,
+  .work-entry__credits,
   .work-entry__presentations {
     grid-column: 1;
   }
@@ -1456,6 +1519,15 @@ main {
     grid-row: 5;
   }
 
+  .work-entry__credits {
+    grid-row: 6;
+  }
+
+  .work-credits {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
   .work-pres-list--horizontal .work-pres-list__item {
     width: min(19rem, 82vw);
   }
@@ -1467,31 +1539,7 @@ main {
   }
 }
 
-/* Producing */
-.producing-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.producing-block {
-  padding: 1.25rem;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-}
-
-.producing-block--wide {
-  grid-column: 1 / -1;
-}
-
-.producing-block h3,
-.producing-block__title {
-  font-size: 1rem;
-  margin: 0 0 0.75rem;
-}
-
+/* Experience */
 .experience-page {
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--header-pad-x) var(--space-section);
   border-bottom: 1px solid var(--color-border);
@@ -1512,6 +1560,7 @@ main {
 }
 
 .experience-page__lead {
+  display: flow-root;
   margin: 0 0 2.5rem;
   max-width: none;
   font-size: 1.2rem;
@@ -1519,9 +1568,20 @@ main {
   color: var(--color-text-muted);
 }
 
+.experience-page__lead .experience-rider__download--floated {
+  float: right;
+  clear: right;
+  margin: 0 0 0.85rem 1.5rem;
+  shape-outside: margin-box;
+}
+
 .experience-page__lead strong {
   color: var(--color-text);
   font-weight: 600;
+}
+
+.experience-page__lead + .experience-page__section .experience-page__section-title {
+  margin-top: 0;
 }
 
 .experience-page__section-title {
@@ -1532,63 +1592,58 @@ main {
   letter-spacing: -0.02em;
 }
 
-.experience-paths {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
-  margin-bottom: 0.5rem;
+.experience-page__copy {
+  margin: 1.1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
 }
 
-.experience-paths__heading {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+.experience-page__reassurance {
+  margin-top: 1.35rem;
+  color: var(--color-text);
 }
 
-.experience-paths__col p {
+.experience-spec {
   margin: 0;
-  font-size: clamp(1.05rem, 1.2vw, 1.15rem);
-  line-height: 1.75;
-  color: var(--color-text-muted);
 }
 
-.experience-rider {
-  margin-top: 0.5rem;
-}
-
-.experience-rider__card {
-  margin-top: 1.25rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  max-width: 40rem;
-}
-
-.experience-rider__meta {
-  margin: 0 0 0.5rem;
+.experience-spec__heading {
+  margin: 2rem 0 0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.experience-rider__title {
-  margin: 0 0 0.75rem;
-  font-size: 1.15rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
 }
 
-.experience-rider__desc {
-  margin: 0 0 1.25rem;
+.experience-spec__row {
+  display: grid;
+  grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+  padding: 0.9rem 0;
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+.experience-spec__row dt {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.experience-spec__row dd {
+  margin: 0;
   color: var(--color-text-muted);
+}
+
+@media (max-width: 560px) {
+  .experience-spec__row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
 }
 
 .experience-rider__download {
@@ -1613,7 +1668,9 @@ main {
 }
 
 .experience-page__contact-note {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
 }
 
 .site-header__cta--current {
@@ -1623,23 +1680,6 @@ main {
 
 .about-page__block .research-list {
   margin-top: 1.5rem;
-}
-
-.producing-block ul {
-  margin: 0;
-  padding-left: 1.15rem;
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-}
-
-.producing-block li + li {
-  margin-top: 0.4rem;
-}
-
-.producing-note {
-  margin: 1rem 0 0;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
 }
 
 /* Research */

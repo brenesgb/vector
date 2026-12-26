@@ -587,6 +587,7 @@
     initWorksHubHoverVideos();
     initAboutHeroVideo();
     initAboutScrollMotion();
+    initExperienceLeadFloat();
 
     window.addEventListener("resize", function () {
       clearTimeout(aboutResizeTimer);
@@ -665,6 +666,66 @@
         link.setAttribute("target", "_blank");
         link.setAttribute("rel", "noopener noreferrer");
       });
+  }
+
+  var experienceLeadFloatTimer = null;
+
+  function measureExperienceLeadFloatMargin(lead, floated) {
+    floated.style.display = "none";
+    var fullHeight = lead.scrollHeight;
+    floated.style.display = "";
+    return Math.max(0, fullHeight - floated.offsetHeight);
+  }
+
+  function syncExperienceLeadFloat() {
+    var lead = document.querySelector(".experience-page__lead");
+    if (!lead) return;
+    var floated = lead.querySelector(".experience-rider__download--floated");
+    if (!floated) return;
+
+    floated.style.marginTop = "0";
+    var marginTop = measureExperienceLeadFloatMargin(lead, floated);
+    floated.style.marginTop = marginTop + "px";
+
+    for (var i = 0; i < 2; i++) {
+      var next = measureExperienceLeadFloatMargin(lead, floated);
+      if (Math.abs(next - marginTop) < 1) break;
+      marginTop = next;
+      floated.style.marginTop = marginTop + "px";
+    }
+  }
+
+  function initExperienceLeadFloat() {
+    var lead = document.querySelector(".experience-page__lead");
+    if (!lead || lead.dataset.leadFloatInit) return;
+    lead.dataset.leadFloatInit = "1";
+
+    function scheduleSync() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(syncExperienceLeadFloat);
+      });
+    }
+
+    scheduleSync();
+
+    window.addEventListener("resize", function () {
+      clearTimeout(experienceLeadFloatTimer);
+      experienceLeadFloatTimer = setTimeout(syncExperienceLeadFloat, 120);
+    });
+
+    if (typeof ResizeObserver !== "undefined" && !lead.dataset.leadFloatObserved) {
+      lead.dataset.leadFloatObserved = "1";
+      var resizeTimer = null;
+      var ro = new ResizeObserver(function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(syncExperienceLeadFloat, 80);
+      });
+      ro.observe(lead);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleSync);
+    }
   }
 
   function initNav() {
