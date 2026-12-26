@@ -369,9 +369,9 @@ body.nav-ready .site-header {
 
 .team-member__header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   margin: 0 0 1rem;
   font-size: clamp(0.8rem, 2vw, 0.95rem);
   font-weight: 500;
@@ -385,9 +385,7 @@ body.nav-ready .site-header {
 }
 
 .team-member__sep {
-  font-family: var(--font-mono);
-  color: var(--color-border);
-  font-weight: 400;
+  display: none;
 }
 
 .team-member__role {
@@ -403,17 +401,6 @@ body.nav-ready .site-header {
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--color-text-muted);
-}
-
-@media (max-width: 640px) {
-  .team-member__header {
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .team-member__sep {
-    display: none;
-  }
 }
 
 .about-hero {
@@ -549,7 +536,7 @@ body.nav-ready .site-header {
 
 .about-intro__copy p {
   margin: 0;
-  max-width: 62rem;
+  max-width: 67rem;
 }
 
 .about-cast {
@@ -605,7 +592,7 @@ body.nav-ready .site-header {
 }
 
 .about-tours-wrap__head .about-page__text {
-  max-width: 42rem;
+  max-width: 67rem;
 }
 
 .about-tours__presentations {
@@ -647,11 +634,13 @@ body.nav-ready .site-header {
 .research-list--about-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.5rem;
+  gap: 1.25rem 2.5rem;
 }
 
 .research-list--about-cols .research-item {
   break-inside: avoid;
+  padding-top: 0;
+  padding-bottom: 1.25rem;
 }
 
 .about-page [data-about-reveal] {
