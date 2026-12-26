@@ -62,6 +62,123 @@
     return viewportHeight() * MOTION.HERO_LOGO_CENTER_Y - logoH / 2;
   }
 
+  var introMeasureCanvas = null;
+
+  function measureTextWidth(text, font) {
+    if (!introMeasureCanvas) {
+      introMeasureCanvas = document.createElement("canvas");
+    }
+    var ctx = introMeasureCanvas.getContext("2d");
+    if (!ctx) return 0;
+    ctx.font = font;
+    return ctx.measureText(text).width;
+  }
+
+  function setIntroLineIndents(introText) {
+    if (!introText) return;
+    var lines = introText.querySelectorAll(".intro-statement__line");
+    if (lines.length < 4) return;
+
+    var line2 = lines[1];
+    var font =
+      getComputedStyle(line2).font ||
+      getComputedStyle(line2).fontWeight +
+        " " +
+        getComputedStyle(line2).fontSize +
+        " " +
+        getComputedStyle(line2).fontFamily;
+
+    var text2 = line2.textContent.trim();
+    var dancersIdx = text2.indexOf("dancers");
+    if (dancersIdx < 0) return;
+
+    var prefixBeforeA = text2.slice(0, dancersIdx + 1);
+    var indent1 = measureTextWidth(prefixBeforeA, font);
+    var text3 = lines[2].textContent.trim();
+    var audWord = "audiences";
+    var audIdx = text3.indexOf(audWord);
+    var dInAudiences = audIdx >= 0 ? audIdx + 2 : text3.indexOf("d");
+    var prefixBeforeD = dInAudiences >= 0 ? text3.slice(0, dInAudiences) : "";
+    var indent2 = indent1 + measureTextWidth(prefixBeforeD, font);
+
+    introText.style.setProperty("--intro-indent-1", String(indent1) + "px");
+    introText.style.setProperty("--intro-indent-2", String(indent2) + "px");
+  }
+
+  /**
+   * Opacity from each line’s screen position: lines brighten as their bottom edge
+   * crosses a band near the viewport bottom, so lower lines stay softer while
+   * upper lines (already above the band) read brighter.
+   */
+  function applyIntroRevealFromBottom(introLines) {
+    if (!introLines.length || typeof gsap === "undefined") return;
+
+    var vh = viewportHeight();
+    var anchorY = vh * 0.74;
+    var fadeSpan = Math.max(140, vh * 0.28);
+    var baseOpacity = 0.2;
+    var lastIndex = introLines.length - 1;
+
+    introLines.forEach(function (line, i) {
+      var lineBottom = line.getBoundingClientRect().bottom;
+      var progress = gsap.utils.clamp(0, 1, (anchorY - lineBottom) / fadeSpan);
+      var full = i === lastIndex ? 0.93 : 1;
+      var opacity = gsap.utils.interpolate(baseOpacity, full, progress);
+      gsap.set(line, { opacity: opacity });
+    });
+  }
+
+  function initIntroLineReveal(introLines) {
+    if (!introLines.length || !introSection || typeof ScrollTrigger === "undefined") {
+      return;
+    }
+
+    var update = function () {
+      applyIntroRevealFromBottom(introLines);
+    };
+
+    ScrollTrigger.create({
+      trigger: introSection,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 0.35,
+      onUpdate: update,
+      onRefresh: update,
+      invalidateOnRefresh: true,
+    });
+
+    update();
+  }
+
+  function syncIntroLayout(introText) {
+    if (!introText || !introSection) return;
+
+    introText.style.fontSize = "";
+    var availH = introSection.clientHeight - 8;
+    var availW = introSection.clientWidth;
+    var lines = introText.querySelectorAll(".intro-statement__line");
+    var size = parseFloat(getComputedStyle(introText).fontSize);
+    var minSize = 12;
+
+    while (size >= minSize) {
+      introText.style.fontSize = size + "px";
+      setIntroLineIndents(introText);
+
+      var fitsHeight = introText.scrollHeight <= availH;
+      var fitsWidth = true;
+      lines.forEach(function (line) {
+        if (line.scrollWidth > availW + 1) {
+          fitsWidth = false;
+        }
+      });
+
+      if (fitsHeight && fitsWidth) {
+        return;
+      }
+      size -= 0.5;
+    }
+  }
+
   function cornerLogoY(cornerW) {
     var aspect = logoAspect();
     var logoH = cornerW * aspect;
@@ -124,6 +241,18 @@
     }
     document.body.classList.add("is-scrolled", "nav-ready");
     document.documentElement.style.setProperty("--corner-logo-width", cw + "px");
+    if (introSection) {
+      var introTextRm = introSection.querySelector(".intro-statement__text");
+      if (introTextRm) {
+        syncIntroLayout(introTextRm);
+        var introLinesRm = introTextRm.querySelectorAll(".intro-statement__line");
+        introLinesRm.forEach(function (line) {
+          line.style.opacity = "";
+          line.style.transform = "";
+          line.style.filter = "";
+        });
+      }
+    }
   }
 
   function buildHeroMotion() {
@@ -210,7 +339,13 @@
       }
 
       if (introText) {
-        tl.fromTo(introText, { opacity: 0.2 }, { opacity: 1, ease: "none", duration: 1 }, 0);
+        var introLines = introText.querySelectorAll(".intro-statement__line");
+        syncIntroLayout(introText);
+
+        if (introLines.length) {
+          gsap.set(introLines, { opacity: 0.2, y: 0 });
+          initIntroLineReveal(introLines);
+        }
       }
 
       tl.to(
@@ -320,6 +455,10 @@
       var useStatic = reduceMotion || itemCount < MARQUEE_MIN_ITEMS;
       if (useStatic) {
         carousel.classList.add("work-pres-carousel--static", "work-pres-carousel--align-start");
+        if (itemCount < MARQUEE_MIN_ITEMS) {
+          carousel.classList.add("work-pres-carousel--few");
+          carousel.removeAttribute("tabindex");
+        }
         return;
       }
 
