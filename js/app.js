@@ -658,6 +658,15 @@
     });
   }
 
+  function initExternalLinks() {
+    document
+      .querySelectorAll('a[href^="http://"], a[href^="https://"]')
+      .forEach(function (link) {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+  }
+
   function initNav() {
     if (navToggle && nav) {
       navToggle.addEventListener("click", function () {
@@ -691,6 +700,7 @@
   }
 
   function start() {
+    initExternalLinks();
     initMotion();
   }
 
